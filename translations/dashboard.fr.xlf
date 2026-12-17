@@ -564,6 +564,10 @@ Si aucun instantané n’est disponible pour le premier jour d’une période, l
         <source>predictions.snapshot</source>
         <target>Projection de référence</target>
       </trans-unit>
+      <trans-unit id="home.add">
+        <source>home.add</source>
+        <target>Ajouter un véhicule à la main</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

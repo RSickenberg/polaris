@@ -35,6 +35,11 @@ final readonly class RefreshRequestResult
         return new self(RefreshRequestStatus::Returned, null, null);
     }
 
+    public static function manual(): self
+    {
+        return new self(RefreshRequestStatus::Manual, null, null);
+    }
+
     public function isAccepted(): bool
     {
         return RefreshRequestStatus::Accepted === $this->status;

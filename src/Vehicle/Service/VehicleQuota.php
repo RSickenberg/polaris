@@ -11,8 +11,8 @@ use Polaris\Vehicle\Entity\Vehicle;
 use Polaris\Vehicle\Service\Exception\VehicleLimitReached;
 
 /**
- * Applies the {@see VehicleLimitPolicy} to the places that create vehicles (the import from Tesla and
- * `polaris:vehicle:add`). Check before persisting: vehicles not flushed yet are not counted.
+ * Applies the {@see VehicleLimitPolicy} to the places that create vehicles (the import from Tesla, the form that adds
+ * one by hand and `polaris:vehicle:add`). Check before persisting: vehicles not flushed yet are not counted.
  */
 final readonly class VehicleQuota
 {

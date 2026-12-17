@@ -4,6 +4,7 @@
 
 {% block main %}
     <twig:Shared:PageHeader title="{{ 'page.home.title'|trans(domain='dashboard') }}">
+        <twig:Button as="a" variant="outline" href="{{ path('vehicle_add') }}" class="w-full sm:w-auto">{{ 'home.add'|trans(domain='dashboard') }}</twig:Button>
         {% if vehicles is not empty %}
             <twig:Button as="a" variant="outline" href="{{ path('vehicle_import') }}" class="w-full sm:w-auto">{{ 'home.import'|trans(domain='dashboard') }}</twig:Button>
         {% endif %}

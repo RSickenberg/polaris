@@ -23,8 +23,8 @@ use Symfony\Component\Messenger\MessageBusInterface;
  * are the local times of the owner turned into UTC instants now, so a daylight saving change moves nothing by hand. A
  * slot is recorded before its message is queued and looked up first, so the tick can run as often as it likes (the
  * unique (vehicle, slot) pair backs this up if two ticks ever overlap). A slot whose window already closed (the worker
- * was down) is not run late. A vehicle whose lease is returned gets nothing; once the return is undone, fetching
- * resumes at the next slot.
+ * was down) is not run late. A vehicle added by hand gets nothing. A vehicle whose lease is returned gets nothing;
+ * once the return is undone, fetching resumes at the next slot.
  */
 final readonly class DueFetchDispatcher
 {
@@ -52,6 +52,11 @@ final readonly class DueFetchDispatcher
         $queued = 0;
 
         foreach ($this->entityManager->getRepository(Vehicle::class)->findAll() as $vehicle) {
+            // A vehicle added by hand is fed by manual readings only: Tesla is never asked about it.
+            if ($vehicle->isManual()) {
+                continue;
+            }
+
             // A car given back is not read any more: no slot is recorded and nothing is queued for it.
             if ($this->leaseReturns->isReturned($vehicle)) {
                 continue;

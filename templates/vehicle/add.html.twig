@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'page.add.title'|trans(domain='vehicle') }}{% endblock %}
+
+{% block main %}
+    <twig:Shared:PageHeader title="{{ 'page.add.title'|trans(domain='vehicle') }}" />
+
+    <div class="mt-6 flex max-w-3xl flex-col gap-6">
+        {% if status == 'ready' %}
+            <twig:Card>
+                <twig:Card:Header>
+                    <twig:Card:Title><h2>{{ 'page.add.heading'|trans(domain='vehicle') }}</h2></twig:Card:Title>
+                    <twig:Card:Description>{{ 'page.add.description'|trans(domain='vehicle') }}</twig:Card:Description>
+                </twig:Card:Header>
+                <twig:Card:Content>
+                    {{ form(form) }}
+                </twig:Card:Content>
+            </twig:Card>
+        {% else %}
+            <twig:Alert data-add-status="limit_reached">
+                <twig:Alert:Title>{{ 'import.limit.title'|trans(domain='vehicle') }}</twig:Alert:Title>
+                <twig:Alert:Description>{{ 'import.limit.description'|trans(domain='vehicle') }}</twig:Alert:Description>
+            </twig:Alert>
+            <div><twig:Button as="a" href="{{ path('dashboard_home') }}" class="w-full sm:w-auto">{{ 'import.back'|trans(domain='vehicle') }}</twig:Button></div>
+        {% endif %}
+    </div>
+{% endblock %}

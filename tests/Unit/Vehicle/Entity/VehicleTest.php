@@ -32,6 +32,12 @@ final class VehicleTest extends TestCase
         self::assertSame($owner, new Vehicle(new Vin('5YJ3E7EB2NF000001'), 'Model 3', $owner)->getOwner());
     }
 
+    public function testIsReadThroughTeslaUnlessAddedByHand(): void
+    {
+        self::assertFalse(new Vehicle(new Vin('5YJ3E7EB2NF000001'), 'Model 3', Owner::user())->isManual());
+        self::assertTrue(new Vehicle(new Vin('5YJ3E7EB2NF000001'), 'Model 3', Owner::user(), manual: true)->isManual());
+    }
+
     public function testNameIsTrimmed(): void
     {
         self::assertSame('Model 3', new Vehicle(new Vin('5YJ3E7EB2NF000001'), '  Model 3 ', Owner::user())->getName());

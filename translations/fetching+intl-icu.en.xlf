@@ -156,6 +156,10 @@ Tesla bills about {cost} per wake, even if the car does not answer.</target>
         <source>wake.returned</source>
         <target>Car returned: it is no longer woken.</target>
       </trans-unit>
+      <trans-unit id="wake.manual">
+        <source>wake.manual</source>
+        <target>Vehicle added by hand: Tesla is never asked about it.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

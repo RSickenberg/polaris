@@ -156,6 +156,10 @@ Tesla facture environ {cost} par réveil, même sans réponse.</target>
         <source>wake.returned</source>
         <target>Voiture rendue : elle n’est plus réveillée.</target>
       </trans-unit>
+      <trans-unit id="wake.manual">
+        <source>wake.manual</source>
+        <target>Véhicule ajouté à la main : Tesla n’est jamais interrogé à son sujet.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

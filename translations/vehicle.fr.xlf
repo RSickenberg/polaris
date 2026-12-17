@@ -106,6 +106,46 @@
         <source>import.limit.description</source>
         <target>Ce Polaris suit déjà le véhicule qu’il autorise  : aucun autre ne peut être ajouté.</target>
       </trans-unit>
+      <trans-unit id="page.add.title">
+        <source>page.add.title</source>
+        <target>Ajouter un véhicule</target>
+      </trans-unit>
+      <trans-unit id="page.add.heading">
+        <source>page.add.heading</source>
+        <target>Détails du véhicule</target>
+      </trans-unit>
+      <trans-unit id="page.add.description">
+        <source>page.add.description</source>
+        <target>Ajoutez une voiture avec son VIN et un nom. Polaris n’interroge jamais Tesla à son sujet : vous saisissez vous-même ses relevés.</target>
+      </trans-unit>
+      <trans-unit id="form.add.vin.label">
+        <source>form.add.vin.label</source>
+        <target>VIN</target>
+      </trans-unit>
+      <trans-unit id="form.add.vin.help">
+        <source>form.add.vin.help</source>
+        <target>17 chiffres ou lettres majuscules, sans I, O ni Q.</target>
+      </trans-unit>
+      <trans-unit id="form.add.name.label">
+        <source>form.add.name.label</source>
+        <target>Nom</target>
+      </trans-unit>
+      <trans-unit id="form.add.submit">
+        <source>form.add.submit</source>
+        <target>Ajouter le véhicule</target>
+      </trans-unit>
+      <trans-unit id="rejected.invalid_vin">
+        <source>rejected.invalid_vin</source>
+        <target>Ce VIN n’est pas valide : saisissez 17 chiffres ou lettres majuscules autres que I, O et Q.</target>
+      </trans-unit>
+      <trans-unit id="rejected.invalid_name">
+        <source>rejected.invalid_name</source>
+        <target>Le nom doit comporter de 1 à 100 caractères.</target>
+      </trans-unit>
+      <trans-unit id="rejected.vin_taken">
+        <source>rejected.vin_taken</source>
+        <target>Un véhicule avec ce VIN existe déjà. Vérifiez le VIN saisi.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

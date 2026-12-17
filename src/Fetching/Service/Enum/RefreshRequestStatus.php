@@ -17,4 +17,9 @@ enum RefreshRequestStatus: string
      * The user gave the car back to the bank: nothing is fetched for it any more. A later API maps it to 409.
      */
     case Returned = 'returned';
+
+    /**
+     * The vehicle was added by hand: it is never read through the Tesla API. A later API maps it to 409.
+     */
+    case Manual = 'manual';
 }

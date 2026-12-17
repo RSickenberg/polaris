@@ -37,4 +37,9 @@ enum WakeRequestStatus: string
      * The user gave the car back to the bank: nothing is fetched for it any more, so it is never woken.
      */
     case Returned = 'returned';
+
+    /**
+     * The vehicle was added by hand: Tesla is never asked about it, so it is never woken.
+     */
+    case Manual = 'manual';
 }
