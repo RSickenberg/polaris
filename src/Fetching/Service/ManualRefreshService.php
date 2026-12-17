@@ -57,6 +57,10 @@ final readonly class ManualRefreshService
     {
         $vehicleId = $vehicle->getId()->toRfc4122();
 
+        if ($vehicle->isManual()) {
+            return RefreshRequestResult::manual();
+        }
+
         if ($this->leaseReturns->isReturned($vehicle)) {
             return RefreshRequestResult::returned();
         }
@@ -83,6 +87,10 @@ final readonly class ManualRefreshService
      */
     public function wakeOffer(Vehicle $vehicle, string $attemptId): WakeRequestResult
     {
+        if ($vehicle->isManual()) {
+            return WakeRequestResult::refused(WakeRequestStatus::Manual);
+        }
+
         if ($this->leaseReturns->isReturned($vehicle)) {
             return WakeRequestResult::refused(WakeRequestStatus::Returned);
         }
@@ -109,6 +117,10 @@ final readonly class ManualRefreshService
      */
     public function requestWake(Vehicle $vehicle, string $attemptId): WakeRequestResult
     {
+        if ($vehicle->isManual()) {
+            return WakeRequestResult::refused(WakeRequestStatus::Manual);
+        }
+
         if ($this->leaseReturns->isReturned($vehicle)) {
             return WakeRequestResult::refused(WakeRequestStatus::Returned);
         }

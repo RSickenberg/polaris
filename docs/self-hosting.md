@@ -316,7 +316,7 @@ Open **Import from Tesla** on the home page, or:
 docker compose exec php bin/console polaris:vehicle:import
 ```
 
-Only your account's vehicle list is read; no car is contacted. A self-hosted Polaris tracks **one vehicle**: if your account lists several, pick one with `--vin=<VIN>`. `polaris:vehicle:add <VIN> 'Model 3'` adds one by hand.
+Only your account's vehicle list is read; no car is contacted. A self-hosted Polaris tracks **one vehicle**: if your account lists several, pick one with `--vin=<VIN>`. `polaris:vehicle:add <VIN> 'Model 3'` adds one by hand. Without a Tesla account, or without console access, the **Add a vehicle by hand** button on the vehicle list (`/vehicles/new`) takes a VIN and a name: that vehicle is never read through the Tesla API (no scheduled read, no refresh button), so its odometer readings are entered by hand.
 
 ### 8. Choose when the odometer is read
 

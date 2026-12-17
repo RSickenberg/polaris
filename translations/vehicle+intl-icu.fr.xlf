@@ -14,6 +14,14 @@
         <source>flash.limit_reached</source>
         <target>Rien n’a été importé  : vous pouvez avoir {limit, plural, one {# véhicule} other {# véhicules}} ici. Cochez moins de véhicules.</target>
       </trans-unit>
+      <trans-unit id="flash.added">
+        <source>flash.added</source>
+        <target>Véhicule ajouté : {name}.</target>
+      </trans-unit>
+      <trans-unit id="flash.add_limit_reached">
+        <source>flash.add_limit_reached</source>
+        <target>Rien n’a été ajouté : vous pouvez avoir {limit, plural, one {# véhicule} other {# véhicules}} ici.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

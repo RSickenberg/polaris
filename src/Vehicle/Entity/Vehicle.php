@@ -29,10 +29,17 @@ class Vehicle
     #[ORM\JoinColumn(nullable: false)]
     private User $owner;
 
-    public function __construct(Vin $vin, string $name, User $owner)
+    /**
+     * Added by hand, so only its manual readings feed it: it is never read or refreshed through the Tesla API.
+     */
+    #[ORM\Column(options: ['default' => false])]
+    private bool $manual;
+
+    public function __construct(Vin $vin, string $name, User $owner, bool $manual = false)
     {
         $this->id = new Ulid();
         $this->owner = $owner;
+        $this->manual = $manual;
         $this->vin = $vin->value();
         $this->rename($name);
     }
@@ -50,6 +57,11 @@ class Vehicle
     public function getOwner(): User
     {
         return $this->owner;
+    }
+
+    public function isManual(): bool
+    {
+        return $this->manual;
     }
 
     public function getName(): string

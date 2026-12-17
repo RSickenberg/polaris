@@ -564,6 +564,10 @@ If no snapshot is available for the first day of a period, the row says “Not e
         <source>predictions.snapshot</source>
         <target>Reference projection</target>
       </trans-unit>
+      <trans-unit id="home.add">
+        <source>home.add</source>
+        <target>Add a vehicle by hand</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

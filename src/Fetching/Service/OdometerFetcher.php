@@ -170,6 +170,14 @@ final readonly class OdometerFetcher
             return $run->getStatus();
         }
 
+        // A message queued for a vehicle that is manual: Tesla is not asked about it, not even the state.
+        if ($vehicle->isManual()) {
+            $this->logger->info('Odometer fetch dropped: the vehicle is manual.', ['vehicle' => $message->vehicleId]);
+            $refresh?->settle(RefreshOutcome::Failed, $now);
+
+            return $this->finish($run, SlotRunStatus::Skipped, $checksMade, $now);
+        }
+
         // The message may have been queued before the user gave the car back: nothing is asked of Tesla, not even
         // the state.
         if ($this->leaseReturns->isReturned($vehicle)) {
