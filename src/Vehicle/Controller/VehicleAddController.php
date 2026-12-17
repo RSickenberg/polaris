@@ -87,6 +87,9 @@ final class VehicleAddController extends AbstractController
         return $this->ready($form);
     }
 
+    /**
+     * @param FormInterface<VehicleAddFormData> $form
+     */
     private function ready(FormInterface $form): Response
     {
         return $this->render(
