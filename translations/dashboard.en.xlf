@@ -278,7 +278,7 @@
         <source>help.current_pace.what</source>
         <target>This card shows how many kilometres you currently drive on average per day, per week and per month.
 
-Polaris takes your whole lease into account, giving more weight to the last 30 days. So if your habits change, the values adjust gradually over the following weeks.</target>
+%name% takes your whole lease into account, giving more weight to the last 30 days. So if your habits change, the values adjust gradually over the following weeks.</target>
       </trans-unit>
       <trans-unit id="help.current_pace.use">
         <source>help.current_pace.use</source>
@@ -364,7 +364,7 @@ Until a reading has been made today, the first row says “No reading yet today�
       </trans-unit>
       <trans-unit id="help.common.today">
         <source>help.common.today</source>
-        <target>Polaris spreads the distance driven between two readings according to your usual driving hours (see “Driving hours” in the lease terms).
+        <target>%name% spreads the distance driven between two readings according to your usual driving hours (see “Driving hours” in the lease terms).
 
 If you do not set these times, the distance is spread evenly over the 24 hours of the day, night included. For example, a reading at 21:00 can then attribute part of the kilometres driven during the night to the previous day.
 
@@ -374,11 +374,11 @@ By default the “Today” row is compared with what was expected up to your lat
         <source>help.common.live</source>
         <target>The “Today” row is live: it is measured up to your latest reading, so it changes with every new reading until the day is over.
 
-Polaris saves the day’s reference figures at midnight. Until then, if no saved figures exist yet, they are an estimate refreshed in real time: the values Polaris would save if the midnight job ran at this moment. That estimate is temporary and is not kept in the history.</target>
+%name% saves the day’s reference figures at midnight. Until then, if no saved figures exist yet, they are an estimate refreshed in real time: the values %name% would save if the midnight job ran at this moment. That estimate is temporary and is not kept in the history.</target>
       </trans-unit>
       <trans-unit id="help.common.fallback">
         <source>help.common.fallback</source>
-        <target>If no reference data is available, Polaris uses the latest known record for the comparison. The period is then labelled “Since yesterday” or “Since N days ago”, depending on how old that record is.</target>
+        <target>If no reference data is available, %name% uses the latest known record for the comparison. The period is then labelled “Since yesterday” or “Since N days ago”, depending on how old that record is.</target>
       </trans-unit>
       <trans-unit id="help.compare_budget.answer">
         <source>help.compare_budget.answer</source>
@@ -402,7 +402,7 @@ Polaris saves the day’s reference figures at midnight. Until then, if no saved
       </trans-unit>
       <trans-unit id="help.compare_budget.reference">
         <source>help.compare_budget.reference</source>
-        <target>Your budget is the number of kilometres you can drive each day to reach exactly your allowance at the end of the lease. Polaris uses the budget calculated at the start of the period, recorded every day at midnight.</target>
+        <target>Your budget is the number of kilometres you can drive each day to reach exactly your allowance at the end of the lease. %name% uses the budget calculated at the start of the period, recorded every day at midnight.</target>
       </trans-unit>
       <trans-unit id="help.compare_budget.percent">
         <source>help.compare_budget.percent</source>
@@ -432,7 +432,7 @@ Polaris saves the day’s reference figures at midnight. Until then, if no saved
         <source>help.compare_pace.reference</source>
         <target>Your usual pace is your average number of kilometres driven per day since the start of the lease. The last 30 days weigh more in this calculation so that it better reflects your recent habits.
 
-Polaris records this average every day at midnight. If no data is available for the first day of a period, the row says “Not enough history”.</target>
+%name% records this average every day at midnight. If no data is available for the first day of a period, the row says “Not enough history”.</target>
       </trans-unit>
       <trans-unit id="help.compare_pace.percent">
         <source>help.compare_pace.percent</source>
@@ -460,7 +460,7 @@ Polaris records this average every day at midnight. If no data is available for 
       </trans-unit>
       <trans-unit id="help.compare_margin.reference">
         <source>help.compare_margin.reference</source>
-        <target>Every day at midnight, Polaris records the allowance earned so far and the distance driven; their difference is your margin (negative when over the allowance).
+        <target>Every day at midnight, %name% records the allowance earned so far and the distance driven; their difference is your margin (negative when over the allowance).
 
 If no snapshot is available for the first day of a period, the row says “Not enough history”.</target>
       </trans-unit>

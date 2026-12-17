@@ -76,7 +76,7 @@ Last reading kept.</target>
       </trans-unit>
       <trans-unit id="outcome.wake_scope">
         <source>outcome.wake_scope</source>
-        <target>Tesla refused the wake: Polaris has no permission to wake your car.
+        <target>Tesla refused the wake: {name} has no permission to wake your car.
 Reconnect to Tesla in the Tesla settings.</target>
       </trans-unit>
       <trans-unit id="wake.dialog.title">
@@ -113,7 +113,7 @@ Last reading kept.</target>
       </trans-unit>
       <trans-unit id="wake.scope_missing">
         <source>wake.scope_missing</source>
-        <target>Polaris has no permission to wake your car.
+        <target>{name} has no permission to wake your car.
 Reconnect to Tesla to allow it.</target>
       </trans-unit>
       <trans-unit id="wake.not_connected">

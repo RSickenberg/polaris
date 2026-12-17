@@ -231,13 +231,13 @@ The lease is tracked again.</target>
       </trans-unit>
       <trans-unit id="hours.help.how">
         <source>hours.help.how</source>
-        <target>Polaris uses these times to spread the kilometres driven between two readings only over your usual driving hours.
+        <target>%name% uses these times to spread the kilometres driven between two readings only over your usual driving hours.
 
 For example, if a reading is taken at 21:00, the kilometres driven during the night are attributed to the following day, not the previous one.</target>
       </trans-unit>
       <trans-unit id="hours.help.empty">
         <source>hours.help.empty</source>
-        <target>If you leave both fields empty, Polaris spreads the kilometres evenly over the 24 hours of the day, night included.</target>
+        <target>If you leave both fields empty, %name% spreads the kilometres evenly over the 24 hours of the day, night included.</target>
       </trans-unit>
       <trans-unit id="hours.help.scope">
         <source>hours.help.scope</source>
@@ -295,7 +295,7 @@ The start time can be earlier than the stop time if your rest period continues p
       </trans-unit>
       <trans-unit id="form.hours_whole_day.help">
         <source>form.hours_whole_day.help</source>
-        <target>By default, Polaris compares the kilometres driven today with those expected up to your latest reading.
+        <target>By default, %name% compares the kilometres driven today with those expected up to your latest reading.
 
 Tick this option to compare against the whole day, up to midnight, instead of stopping at the time of your latest reading.</target>
       </trans-unit>

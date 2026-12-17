@@ -10,7 +10,7 @@
         <twig:Card id="authorize">
             <twig:Card:Header>
                 <twig:Card:Title><h2>{{ 'page.authorize.title'|trans(domain='tesla') }}</h2></twig:Card:Title>
-                <twig:Card:Description>{{ 'page.authorize.description'|trans(domain='tesla') }}</twig:Card:Description>
+                <twig:Card:Description>{{ 'page.authorize.description'|trans({'%name%': polaris_app_name}, 'tesla') }}</twig:Card:Description>
             </twig:Card:Header>
             <twig:Card:Content>
                 <p class="mb-4 text-sm text-muted-foreground">
@@ -24,7 +24,7 @@
         <twig:Card id="paste-callback">
             <twig:Card:Header>
                 <twig:Card:Title><h2>{{ 'page.callback.title'|trans(domain='tesla') }}</h2></twig:Card:Title>
-                <twig:Card:Description>{{ 'page.callback.description'|trans(domain='tesla') }}</twig:Card:Description>
+                <twig:Card:Description>{{ 'page.callback.description'|trans({'%name%': polaris_app_name}, 'tesla') }}</twig:Card:Description>
             </twig:Card:Header>
             <twig:Card:Content>
                 {{ form(pasteCallbackForm) }}
@@ -34,7 +34,7 @@
         <twig:Card id="paste-token">
             <twig:Card:Header>
                 <twig:Card:Title><h2>{{ 'page.token.title'|trans(domain='tesla') }}</h2></twig:Card:Title>
-                <twig:Card:Description>{{ 'page.token.description'|trans(domain='tesla') }}</twig:Card:Description>
+                <twig:Card:Description>{{ 'page.token.description'|trans({'%name%': polaris_app_name}, 'tesla') }}</twig:Card:Description>
             </twig:Card:Header>
             <twig:Card:Content>
                 {{ form(pasteTokenForm) }}

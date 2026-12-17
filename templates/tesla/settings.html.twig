@@ -35,7 +35,7 @@
             <twig:Card id="connection">
                 <twig:Card:Header>
                     <twig:Card:Title><h2>{{ 'page.connection.title'|trans(domain='tesla') }}</h2></twig:Card:Title>
-                    <twig:Card:Description>{{ 'page.connection.description'|trans(domain='tesla') }}</twig:Card:Description>
+                    <twig:Card:Description>{{ 'page.connection.description'|trans({'%name%': polaris_app_name}, 'tesla') }}</twig:Card:Description>
                 </twig:Card:Header>
                 <twig:Card:Content>
                     {% if token is null %}

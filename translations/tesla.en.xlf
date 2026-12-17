@@ -84,7 +84,7 @@
       </trans-unit>
       <trans-unit id="form.regions.help">
         <source>form.regions.help</source>
-        <target>Polaris registers your app in each enabled region. China needs a separate Tesla developer app and is not supported.</target>
+        <target>%name% registers your app in each enabled region. China needs a separate Tesla developer app and is not supported.</target>
       </trans-unit>
       <trans-unit id="region.na">
         <source>region.na</source>
@@ -120,7 +120,7 @@
       </trans-unit>
       <trans-unit id="page.consent.description">
         <source>page.consent.description</source>
-        <target>Polaris needs your permission before connecting to your Tesla account.</target>
+        <target>%name% needs your permission before connecting to your Tesla account.</target>
       </trans-unit>
       <trans-unit id="page.consent.reads">
         <source>page.consent.reads</source>
@@ -128,7 +128,7 @@
       </trans-unit>
       <trans-unit id="page.consent.stored">
         <source>page.consent.stored</source>
-        <target>Stored: the Tesla access and refresh tokens are encrypted in the Polaris database and never shown.</target>
+        <target>Stored: the Tesla access and refresh tokens are encrypted in the %name% database and never shown.</target>
       </trans-unit>
       <trans-unit id="page.consent.disconnect">
         <source>page.consent.disconnect</source>
@@ -136,7 +136,7 @@
       </trans-unit>
       <trans-unit id="form.consent.label">
         <source>form.consent.label</source>
-        <target>I agree that Polaris reads my odometer and vehicle data from my Tesla account.</target>
+        <target>I agree that %name% reads my odometer and vehicle data from my Tesla account.</target>
       </trans-unit>
       <trans-unit id="form.consent.submit">
         <source>form.consent.submit</source>
@@ -152,7 +152,7 @@
       </trans-unit>
       <trans-unit id="page.authorize.description">
         <source>page.authorize.description</source>
-        <target>You go to Tesla to approve the access, then come back to Polaris.</target>
+        <target>You go to Tesla to approve the access, then come back to %name%.</target>
       </trans-unit>
       <trans-unit id="page.connect.redirect_uri">
         <source>page.connect.redirect_uri</source>
@@ -168,7 +168,7 @@
       </trans-unit>
       <trans-unit id="page.callback.description">
         <source>page.callback.description</source>
-        <target>Browser could not open Polaris after approving? Copy the full address from the address bar and paste it here.</target>
+        <target>Browser could not open %name% after approving? Copy the full address from the address bar and paste it here.</target>
       </trans-unit>
       <trans-unit id="form.callback_url.label">
         <source>form.callback_url.label</source>
@@ -188,7 +188,7 @@
       </trans-unit>
       <trans-unit id="page.token.description">
         <source>page.token.description</source>
-        <target>Use a refresh token from outside Polaris. It is spent once to check it; Polaris keeps the new tokens Tesla returns.</target>
+        <target>Use a refresh token from outside %name%. It is spent once to check it; %name% keeps the new tokens Tesla returns.</target>
       </trans-unit>
       <trans-unit id="form.refresh_token.label">
         <source>form.refresh_token.label</source>
@@ -196,7 +196,7 @@
       </trans-unit>
       <trans-unit id="form.refresh_token.help">
         <source>form.refresh_token.help</source>
-        <target>Stored encrypted, never shown again. The pasted token stops working once Polaris has used it.</target>
+        <target>Stored encrypted, never shown again. The pasted token stops working once %name% has used it.</target>
       </trans-unit>
       <trans-unit id="form.refresh_token.submit">
         <source>form.refresh_token.submit</source>
@@ -208,7 +208,7 @@
       </trans-unit>
       <trans-unit id="page.connection.description">
         <source>page.connection.description</source>
-        <target>Whether Polaris can read your odometer.</target>
+        <target>Whether %name% can read your odometer.</target>
       </trans-unit>
       <trans-unit id="connection.none">
         <source>connection.none</source>
@@ -318,7 +318,7 @@ Also revoke the access in your Tesla account.</target>
       </trans-unit>
       <trans-unit id="form.wake_cap.help">
         <source>form.wake_cap.help</source>
-        <target>How many times Polaris may wake one car when you confirm it on a manual refresh. Tesla bills each wake. 0 turns waking off.</target>
+        <target>How many times %name% may wake one car when you confirm it on a manual refresh. Tesla bills each wake. 0 turns waking off.</target>
       </trans-unit>
       <trans-unit id="storage.title">
         <source>storage.title</source>
@@ -350,7 +350,7 @@ Also revoke the access in your Tesla account.</target>
       </trans-unit>
       <trans-unit id="storage.rotation.text">
         <source>storage.rotation.text</source>
-        <target>Polaris saves the new one under a lock before using it, so two requests never spend the same.</target>
+        <target>%name% saves the new one under a lock before using it, so two requests never spend the same.</target>
       </trans-unit>
       <trans-unit id="storage.hidden.title">
         <source>storage.hidden.title</source>
@@ -374,7 +374,7 @@ Also revoke the access in your Tesla account.</target>
       </trans-unit>
       <trans-unit id="storage.disconnect.text">
         <source>storage.disconnect.text</source>
-        <target>Disconnecting deletes the tokens. Also revoke Polaris in your Tesla account.</target>
+        <target>Disconnecting deletes the tokens. Also revoke %name% in your Tesla account.</target>
       </trans-unit>
       <trans-unit id="storage.audit.title">
         <source>storage.audit.title</source>
@@ -419,7 +419,7 @@ Turning it off stops new copies, it deletes nothing.</target>
       </trans-unit>
       <trans-unit id="form.wake_on_last_check.help">
         <source>form.wake_on_last_check.help</source>
-        <target>When the last check of a scheduled read (about 3 hours after the slot) still finds the car asleep or offline, Polaris wakes it once and reads it. It counts against the daily wake cap above, and Tesla bills each wake.</target>
+        <target>When the last check of a scheduled read (about 3 hours after the slot) still finds the car asleep or offline, %name% wakes it once and reads it. It counts against the daily wake cap above, and Tesla bills each wake.</target>
       </trans-unit>
     </body>
   </file>

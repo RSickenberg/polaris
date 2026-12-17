@@ -24,7 +24,7 @@
       </trans-unit>
       <trans-unit id="import.none.text">
         <source>import.none.text</source>
-        <target>All vehicles of your Tesla account are already in Polaris.</target>
+        <target>All vehicles of your Tesla account are already in %name%.</target>
       </trans-unit>
       <trans-unit id="import.back">
         <source>import.back</source>
@@ -88,11 +88,11 @@
       </trans-unit>
       <trans-unit id="data.rejected.not_an_export">
         <source>data.rejected.not_an_export</source>
-        <target>The file is not an export of Polaris.</target>
+        <target>The file is not an export of %name%.</target>
       </trans-unit>
       <trans-unit id="data.rejected.unknown_version">
         <source>data.rejected.unknown_version</source>
-        <target>This export has a format version that this Polaris does not know. Update Polaris, then import it again.</target>
+        <target>This export has a format version that %name% does not know. Update %name%, then import it again.</target>
       </trans-unit>
       <trans-unit id="data.rejected.invalid">
         <source>data.rejected.invalid</source>
@@ -104,7 +104,7 @@
       </trans-unit>
       <trans-unit id="import.limit.description">
         <source>import.limit.description</source>
-        <target>This Polaris already tracks the vehicle it allows, so no other can be added.</target>
+        <target>%name% already tracks the vehicle it allows, so no other can be added.</target>
       </trans-unit>
     </body>
   </file>

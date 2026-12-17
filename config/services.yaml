@@ -12,6 +12,9 @@ parameters:
     # each retry. Tests set it to 0.
     polaris.tesla.retry_delay_ms: 500
 
+    # The name the app shows (title, sidebar, messages as %name%). An edition built on polaris replaces it (the hosted
+    # bundle sets it from its prependExtension); the code, the commands and the source stay "Polaris".
+    polaris.app_name: 'Polaris'
     # Where the source of Polaris can be read, linked from the page that explains how the Tesla tokens are stored.
     polaris.source_url: 'https://github.com/RSickenberg/polaris'
     # Shown when the image sets no version (a local build).

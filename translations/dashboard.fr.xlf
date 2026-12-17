@@ -278,7 +278,7 @@
         <source>help.current_pace.what</source>
         <target>Cette carte indique combien de kilomètres vous parcourez actuellement en moyenne par jour, par semaine et par mois.
 
-Polaris prend en compte l’ensemble de votre leasing, tout en accordant davantage d’importance aux 30 derniers jours. Ainsi, si vos habitudes changent, les valeurs s’adaptent progressivement au cours des semaines suivantes.</target>
+%name% prend en compte l’ensemble de votre leasing, tout en accordant davantage d’importance aux 30 derniers jours. Ainsi, si vos habitudes changent, les valeurs s’adaptent progressivement au cours des semaines suivantes.</target>
       </trans-unit>
       <trans-unit id="help.current_pace.use">
         <source>help.current_pace.use</source>
@@ -364,7 +364,7 @@ Tant qu’aucun relevé n’a été effectué aujourd’hui, la première ligne 
       </trans-unit>
       <trans-unit id="help.common.today">
         <source>help.common.today</source>
-        <target>Polaris répartit la distance parcourue entre deux relevés en fonction de vos heures habituelles de conduite (voir « Heures de conduite » dans les conditions du leasing).
+        <target>%name% répartit la distance parcourue entre deux relevés en fonction de vos heures habituelles de conduite (voir « Heures de conduite » dans les conditions du leasing).
 
 Si vous ne renseignez pas ces horaires, la distance est répartie uniformément sur les 24 heures de la journée, nuit comprise. Par exemple, un relevé à 21 h peut alors attribuer une partie des kilomètres parcourus pendant la nuit à la journée précédente.
 
@@ -374,11 +374,11 @@ Par défaut, la ligne « Aujourd’hui » est comparée à ce qui était atten
         <source>help.common.live</source>
         <target>La ligne « Aujourd’hui » est en direct : elle est mesurée jusqu’au dernier relevé, donc elle change à chaque nouveau relevé jusqu’à la fin de la journée.
 
-Polaris enregistre les chiffres de référence du jour à minuit. En attendant, s’ils n’existent pas encore, ils sont une estimation actualisée en temps réel : les valeurs que Polaris enregistrerait si le traitement de minuit avait lieu à cet instant. Cette estimation est temporaire et n’est pas conservée dans l’historique.</target>
+%name% enregistre les chiffres de référence du jour à minuit. En attendant, s’ils n’existent pas encore, ils sont une estimation actualisée en temps réel : les valeurs qu’enregistrerait %name% si le traitement de minuit avait lieu à cet instant. Cette estimation est temporaire et n’est pas conservée dans l’historique.</target>
       </trans-unit>
       <trans-unit id="help.common.fallback">
         <source>help.common.fallback</source>
-        <target>Si aucune donnée de référence n’est disponible, Polaris utilise le dernier enregistrement connu pour effectuer la comparaison. La période est alors indiquée comme « Depuis hier » ou « Depuis N jours », selon l’ancienneté de cet enregistrement.</target>
+        <target>Si aucune donnée de référence n’est disponible, %name% utilise le dernier enregistrement connu pour effectuer la comparaison. La période est alors indiquée comme « Depuis hier » ou « Depuis N jours », selon l’ancienneté de cet enregistrement.</target>
       </trans-unit>
       <trans-unit id="help.compare_budget.answer">
         <source>help.compare_budget.answer</source>
@@ -402,7 +402,7 @@ Polaris enregistre les chiffres de référence du jour à minuit. En attendant, 
       </trans-unit>
       <trans-unit id="help.compare_budget.reference">
         <source>help.compare_budget.reference</source>
-        <target>Votre budget correspond au nombre de kilomètres que vous pouvez parcourir chaque jour pour atteindre exactement votre kilométrage autorisé à la fin du leasing. Polaris utilise le budget calculé au début de la période, enregistré chaque jour à minuit.</target>
+        <target>Votre budget correspond au nombre de kilomètres que vous pouvez parcourir chaque jour pour atteindre exactement votre kilométrage autorisé à la fin du leasing. %name% utilise le budget calculé au début de la période, enregistré chaque jour à minuit.</target>
       </trans-unit>
       <trans-unit id="help.compare_budget.percent">
         <source>help.compare_budget.percent</source>
@@ -432,7 +432,7 @@ Polaris enregistre les chiffres de référence du jour à minuit. En attendant, 
         <source>help.compare_pace.reference</source>
         <target>Votre rythme habituel correspond à votre moyenne de kilomètres parcourus par jour depuis le début du leasing. Les 30 derniers jours ont davantage de poids dans ce calcul afin de mieux refléter vos habitudes récentes.
 
-Polaris enregistre cette moyenne chaque jour à minuit. Si aucune donnée n’est disponible pour le premier jour d’une période, la ligne indique « Historique insuffisant ».</target>
+%name% enregistre cette moyenne chaque jour à minuit. Si aucune donnée n’est disponible pour le premier jour d’une période, la ligne indique « Historique insuffisant ».</target>
       </trans-unit>
       <trans-unit id="help.compare_pace.percent">
         <source>help.compare_pace.percent</source>
@@ -460,7 +460,7 @@ Polaris enregistre cette moyenne chaque jour à minuit. Si aucune donnée n’es
       </trans-unit>
       <trans-unit id="help.compare_margin.reference">
         <source>help.compare_margin.reference</source>
-        <target>Chaque jour à minuit, Polaris enregistre le kilométrage autorisé à ce jour et la distance parcourue ; leur différence est votre marge (négative en cas de dépassement).
+        <target>Chaque jour à minuit, %name% enregistre le kilométrage autorisé à ce jour et la distance parcourue ; leur différence est votre marge (négative en cas de dépassement).
 
 Si aucun instantané n’est disponible pour le premier jour d’une période, la ligne indique « Historique insuffisant ».</target>
       </trans-unit>

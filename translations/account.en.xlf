@@ -149,11 +149,11 @@ Sign in with the new one.</target>
       </trans-unit>
       <trans-unit id="email.reset.subject">
         <source>email.reset.subject</source>
-        <target>Reset your Polaris password</target>
+        <target>Reset your %name% password</target>
       </trans-unit>
       <trans-unit id="email.reset.intro">
         <source>email.reset.intro</source>
-        <target>A password reset was requested for your Polaris account.</target>
+        <target>A password reset was requested for your %name% account.</target>
       </trans-unit>
       <trans-unit id="email.reset.cta">
         <source>email.reset.cta</source>

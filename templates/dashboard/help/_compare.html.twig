@@ -22,17 +22,17 @@
         {{ 'help.common.periods'|trans(domain='dashboard')|nl2br }}
     </twig:Dashboard:HelpSection>
     <twig:Dashboard:HelpSection :icon="reference_icon" title="{{ 'help.section.reference'|trans(domain='dashboard') }}">
-        {{ (key ~ '.reference')|trans(domain='dashboard')|nl2br }}
+        {{ (key ~ '.reference')|trans({'%name%': polaris_app_name}, 'dashboard')|nl2br }}
     </twig:Dashboard:HelpSection>
     {% if today %}
         <twig:Dashboard:HelpSection icon="lucide:moon" title="{{ 'help.section.today'|trans(domain='dashboard') }}">
-            {{ 'help.common.today'|trans(domain='dashboard')|nl2br }}
+            {{ 'help.common.today'|trans({'%name%': polaris_app_name}, 'dashboard')|nl2br }}
         </twig:Dashboard:HelpSection>
     {% endif %}
     <twig:Dashboard:HelpSection icon="lucide:radio" title="{{ 'help.section.live'|trans(domain='dashboard') }}">
-        {{ 'help.common.live'|trans(domain='dashboard')|nl2br }}
+        {{ 'help.common.live'|trans({'%name%': polaris_app_name}, 'dashboard')|nl2br }}
     </twig:Dashboard:HelpSection>
     <twig:Dashboard:HelpSection icon="lucide:history" title="{{ 'help.section.fallback'|trans(domain='dashboard') }}">
-        {{ 'help.common.fallback'|trans(domain='dashboard')|nl2br }}
+        {{ 'help.common.fallback'|trans({'%name%': polaris_app_name}, 'dashboard')|nl2br }}
     </twig:Dashboard:HelpSection>
 </div>
