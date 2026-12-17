@@ -78,7 +78,7 @@ final class ApplicationNameTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         $html = (string) $client->getResponse()->getContent();
-        self::assertStringContainsString('Polaris', $html);
+        self::assertStringContainsString(self::getContainer()->getParameter('polaris.app_name'), $html);
         self::assertStringNotContainsString('%name%', $html);
         self::assertStringNotContainsString('{name}', $html);
     }
