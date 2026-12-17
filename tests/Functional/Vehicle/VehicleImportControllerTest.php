@@ -168,7 +168,7 @@ final class VehicleImportControllerTest extends WebTestCase
 
         $this->client->request('GET', '/vehicles/import');
 
-        self::assertSelectorTextContains('main', 'already in Polaris');
+        self::assertSelectorTextContains('main', \sprintf('already in %s', self::getContainer()->getParameter('polaris.app_name')));
     }
 
     public function testATeslaErrorShowsAMessageWithoutDetails(): void

@@ -65,7 +65,7 @@ final class PasswordResetTest extends WebTestCase
         self::assertInstanceOf(Email::class, $email);
         self::assertEmailAddressContains($email, 'To', 'jane.doe@example.test');
         self::assertEmailAddressContains($email, 'From', 'polaris@localhost');
-        self::assertSame('Reset your Polaris password', $email->getSubject());
+        self::assertSame(\sprintf('Reset your %s password', self::getContainer()->getParameter('polaris.app_name')), $email->getSubject());
         self::assertMatchesRegularExpression(
             '#^' . preg_quote($this->publicUrl(), '#') . '/reset-password/[A-Za-z0-9_-]{63}$#',
             $this->link($email),
@@ -115,7 +115,7 @@ final class PasswordResetTest extends WebTestCase
 
         $email = self::getMailerMessage();
         self::assertInstanceOf(Email::class, $email);
-        self::assertSame('Réinitialisez votre mot de passe Polaris', $email->getSubject());
+        self::assertSame(\sprintf('Réinitialisez votre mot de passe %s', self::getContainer()->getParameter('polaris.app_name')), $email->getSubject());
         self::assertStringContainsString('Choisir un nouveau mot de passe', (string) $email->getHtmlBody());
     }
 

@@ -120,7 +120,7 @@ final class VehicleDataControllerTest extends WebTestCase
         $this->upload($this->target, $this->temporaryFile('{"hello": "world"}'));
 
         self::assertResponseStatusCodeSame(422);
-        self::assertSelectorTextContains('[data-data=import]', 'The file is not an export of Polaris.');
+        self::assertSelectorTextContains('[data-data=import]', \sprintf('The file is not an export of %s.', self::getContainer()->getParameter('polaris.app_name')));
     }
 
     public function testAFileWithAnInvalidValueNamesIt(): void
