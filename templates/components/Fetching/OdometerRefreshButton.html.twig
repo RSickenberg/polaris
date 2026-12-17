@@ -7,7 +7,7 @@
 {% set toastMessage = null %}
 {% if toast is not null %}
     {# Every message takes the parameters it needs among these. #}
-    {% set toastParameters = {seconds: constant('Polaris\\Fetching\\Domain\\WakeWindow::TIMEOUT_SECONDS')} %}
+    {% set toastParameters = {seconds: constant('Polaris\\Fetching\\Domain\\WakeWindow::TIMEOUT_SECONDS'), name: polaris_app_name} %}
     {% if toast.at is not null %}
         {% set toastParameters = toastParameters|merge({
             time: toast.at|format_time('short', timezone=this.timeZone),
@@ -32,7 +32,7 @@
         {{ 'button.label'|trans(domain='fetching') }}
     </twig:Button>
     <p class="sr-only" role="status">
-        {%- if polling -%}{{- ('outcome.' ~ (outcome is null ? 'queued' : outcome.value))|trans(domain='fetching') -}}{%- endif -%}
+        {%- if polling -%}{{- ('outcome.' ~ (outcome is null ? 'queued' : outcome.value))|trans({name: polaris_app_name}, 'fetching') -}}{%- endif -%}
     </p>
     {% if this.needsReconnectToWake %}
         <a

@@ -16,6 +16,7 @@ use Polaris\Vehicle\Service\VehicleDataExporter;
 use Polaris\Vehicle\Service\VehicleDataImporter;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\Request;
@@ -34,6 +35,9 @@ final class VehicleDataController extends AbstractController
         private readonly VehicleDataExporter $exporter,
         private readonly VehicleDataImporter $importer,
         private readonly TranslatorInterface $translator,
+        // The name the app shows: the messages about a file that is not an export name it.
+        #[Autowire('%polaris.app_name%')]
+        private readonly string $appName,
     ) {
     }
 
@@ -58,7 +62,7 @@ final class VehicleDataController extends AbstractController
 
                 return $this->redirectToRoute('vehicle_data', ['id' => $vehicle->getId()->toBase32()]);
             } catch (VehicleDataRejected $rejected) {
-                $parameters = ['%detail%' => $rejected->detail];
+                $parameters = ['%detail%' => $rejected->detail, '%name%' => $this->appName];
                 $message = $this->translator->trans($rejected->reason->value, $parameters, 'vehicle');
                 $form->get('file')->addError(new FormError($message));
             }

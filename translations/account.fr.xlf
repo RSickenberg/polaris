@@ -149,11 +149,11 @@ Connectez-vous avec le nouveau.</target>
       </trans-unit>
       <trans-unit id="email.reset.subject">
         <source>email.reset.subject</source>
-        <target>Réinitialisez votre mot de passe Polaris</target>
+        <target>Réinitialisez votre mot de passe %name%</target>
       </trans-unit>
       <trans-unit id="email.reset.intro">
         <source>email.reset.intro</source>
-        <target>Une réinitialisation du mot de passe a été demandée pour votre compte Polaris.</target>
+        <target>Une réinitialisation du mot de passe a été demandée pour votre compte %name%.</target>
       </trans-unit>
       <trans-unit id="email.reset.cta">
         <source>email.reset.cta</source>

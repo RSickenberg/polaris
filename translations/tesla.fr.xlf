@@ -84,7 +84,7 @@
       </trans-unit>
       <trans-unit id="form.regions.help">
         <source>form.regions.help</source>
-        <target>Polaris enregistre votre application dans chaque région activée. La Chine demande une application développeur Tesla distincte et n’est pas prise en charge.</target>
+        <target>%name% enregistre votre application dans chaque région activée. La Chine demande une application développeur Tesla distincte et n’est pas prise en charge.</target>
       </trans-unit>
       <trans-unit id="region.na">
         <source>region.na</source>
@@ -120,7 +120,7 @@
       </trans-unit>
       <trans-unit id="page.consent.description">
         <source>page.consent.description</source>
-        <target>Polaris a besoin de votre accord avant de se connecter à votre compte Tesla.</target>
+        <target>%name% a besoin de votre accord avant de se connecter à votre compte Tesla.</target>
       </trans-unit>
       <trans-unit id="page.consent.reads">
         <source>page.consent.reads</source>
@@ -128,7 +128,7 @@
       </trans-unit>
       <trans-unit id="page.consent.stored">
         <source>page.consent.stored</source>
-        <target>Conservé : les jetons d’accès et d’actualisation Tesla sont chiffrés dans la base de Polaris et jamais affichés.</target>
+        <target>Conservé : %name% chiffre les jetons d’accès et d’actualisation Tesla dans sa base de données et ne les affiche jamais.</target>
       </trans-unit>
       <trans-unit id="page.consent.disconnect">
         <source>page.consent.disconnect</source>
@@ -136,7 +136,7 @@
       </trans-unit>
       <trans-unit id="form.consent.label">
         <source>form.consent.label</source>
-        <target>J’accepte que Polaris lise le compteur et les données de ma voiture depuis mon compte Tesla.</target>
+        <target>J’autorise %name% à lire le compteur et les données de ma voiture depuis mon compte Tesla.</target>
       </trans-unit>
       <trans-unit id="form.consent.submit">
         <source>form.consent.submit</source>
@@ -152,7 +152,7 @@
       </trans-unit>
       <trans-unit id="page.authorize.description">
         <source>page.authorize.description</source>
-        <target>Vous passez par Tesla pour approuver l’accès, puis revenez dans Polaris.</target>
+        <target>Vous passez par Tesla pour approuver l’accès, puis revenez dans %name%.</target>
       </trans-unit>
       <trans-unit id="page.connect.redirect_uri">
         <source>page.connect.redirect_uri</source>
@@ -168,7 +168,7 @@
       </trans-unit>
       <trans-unit id="page.callback.description">
         <source>page.callback.description</source>
-        <target>Le navigateur n’a pas pu ouvrir Polaris après l’approbation ? Copiez l’adresse complète de la barre d’adresse et collez-la ici.</target>
+        <target>Le navigateur n’a pas pu ouvrir %name% après l’approbation ? Copiez l’adresse complète de la barre d’adresse et collez-la ici.</target>
       </trans-unit>
       <trans-unit id="form.callback_url.label">
         <source>form.callback_url.label</source>
@@ -188,7 +188,7 @@
       </trans-unit>
       <trans-unit id="page.token.description">
         <source>page.token.description</source>
-        <target>Utilisez un jeton d’actualisation obtenu hors de Polaris. Il est utilisé une fois pour le vérifier ; Polaris conserve les nouveaux jetons renvoyés par Tesla.</target>
+        <target>Utilisez un jeton d’actualisation obtenu ailleurs que dans %name%. Il est utilisé une fois pour le vérifier ; %name% conserve les nouveaux jetons renvoyés par Tesla.</target>
       </trans-unit>
       <trans-unit id="form.refresh_token.label">
         <source>form.refresh_token.label</source>
@@ -196,7 +196,7 @@
       </trans-unit>
       <trans-unit id="form.refresh_token.help">
         <source>form.refresh_token.help</source>
-        <target>Chiffré à l’enregistrement, jamais réaffiché. Le jeton collé cesse de fonctionner dès que Polaris l’a utilisé.</target>
+        <target>Chiffré à l’enregistrement, jamais réaffiché. Le jeton collé cesse de fonctionner dès son utilisation par %name%.</target>
       </trans-unit>
       <trans-unit id="form.refresh_token.submit">
         <source>form.refresh_token.submit</source>
@@ -208,7 +208,7 @@
       </trans-unit>
       <trans-unit id="page.connection.description">
         <source>page.connection.description</source>
-        <target>Indique si Polaris peut lire votre compteur.</target>
+        <target>Indique si %name% peut lire votre compteur.</target>
       </trans-unit>
       <trans-unit id="connection.none">
         <source>connection.none</source>
@@ -318,7 +318,7 @@ Révoquez aussi l’accès dans votre compte Tesla.</target>
       </trans-unit>
       <trans-unit id="form.wake_cap.help">
         <source>form.wake_cap.help</source>
-        <target>Combien de fois Polaris peut réveiller une voiture quand vous le confirmez lors d’une actualisation manuelle. Tesla facture chaque réveil. 0 désactive le réveil.</target>
+        <target>Combien de fois %name% peut réveiller une voiture quand vous le confirmez lors d’une actualisation manuelle. Tesla facture chaque réveil. 0 désactive le réveil.</target>
       </trans-unit>
       <trans-unit id="storage.title">
         <source>storage.title</source>
@@ -350,7 +350,7 @@ Révoquez aussi l’accès dans votre compte Tesla.</target>
       </trans-unit>
       <trans-unit id="storage.rotation.text">
         <source>storage.rotation.text</source>
-        <target>Polaris enregistre le nouveau sous verrou avant de l’utiliser : deux requêtes ne dépensent jamais le même.</target>
+        <target>%name% enregistre le nouveau sous verrou avant de l’utiliser : deux requêtes ne dépensent jamais le même.</target>
       </trans-unit>
       <trans-unit id="storage.hidden.title">
         <source>storage.hidden.title</source>
@@ -374,7 +374,7 @@ Révoquez aussi l’accès dans votre compte Tesla.</target>
       </trans-unit>
       <trans-unit id="storage.disconnect.text">
         <source>storage.disconnect.text</source>
-        <target>Se déconnecter supprime les jetons. Révoquez aussi Polaris dans votre compte Tesla.</target>
+        <target>Se déconnecter supprime les jetons. Révoquez aussi %name% dans votre compte Tesla.</target>
       </trans-unit>
       <trans-unit id="storage.audit.title">
         <source>storage.audit.title</source>
@@ -419,7 +419,7 @@ Le désactiver arrête les nouvelles copies, rien n’est supprimé.</target>
       </trans-unit>
       <trans-unit id="form.wake_on_last_check.help">
         <source>form.wake_on_last_check.help</source>
-        <target>Si la dernière vérification d’une lecture planifiée (environ 3 heures après l’heure prévue) trouve encore la voiture endormie ou hors ligne, Polaris la réveille une fois puis la lit. Cela compte dans la limite quotidienne de réveils ci-dessus, et Tesla facture chaque réveil.</target>
+        <target>Si la dernière vérification d’une lecture planifiée (environ 3 heures après l’heure prévue) trouve encore la voiture endormie ou hors ligne, %name% la réveille une fois puis la lit. Cela compte dans la limite quotidienne de réveils ci-dessus, et Tesla facture chaque réveil.</target>
       </trans-unit>
     </body>
   </file>

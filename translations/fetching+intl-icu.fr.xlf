@@ -76,7 +76,7 @@ Dernier relevé conservé.</target>
       </trans-unit>
       <trans-unit id="outcome.wake_scope">
         <source>outcome.wake_scope</source>
-        <target>Tesla a refusé le réveil : Polaris n’a pas l’autorisation de réveiller votre voiture.
+        <target>Tesla a refusé le réveil : {name} n’a pas l’autorisation de réveiller votre voiture.
 Reconnectez-vous à Tesla dans les réglages Tesla.</target>
       </trans-unit>
       <trans-unit id="wake.dialog.title">
@@ -113,7 +113,7 @@ Dernier relevé conservé.</target>
       </trans-unit>
       <trans-unit id="wake.scope_missing">
         <source>wake.scope_missing</source>
-        <target>Polaris n’a pas l’autorisation de réveiller votre voiture.
+        <target>{name} n’a pas l’autorisation de réveiller votre voiture.
 Reconnectez-vous à Tesla pour l’autoriser.</target>
       </trans-unit>
       <trans-unit id="wake.not_connected">

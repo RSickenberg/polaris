@@ -24,7 +24,7 @@
       </trans-unit>
       <trans-unit id="import.none.text">
         <source>import.none.text</source>
-        <target>Tous les véhicules de votre compte Tesla sont déjà dans Polaris.</target>
+        <target>Tous les véhicules de votre compte Tesla sont déjà dans %name%.</target>
       </trans-unit>
       <trans-unit id="import.back">
         <source>import.back</source>
@@ -88,11 +88,11 @@
       </trans-unit>
       <trans-unit id="data.rejected.not_an_export">
         <source>data.rejected.not_an_export</source>
-        <target>Le fichier n’est pas un export de Polaris.</target>
+        <target>Le fichier n’est pas un export %name%.</target>
       </trans-unit>
       <trans-unit id="data.rejected.unknown_version">
         <source>data.rejected.unknown_version</source>
-        <target>Cet export a une version de format que ce Polaris ne connaît pas. Mettez Polaris à jour, puis importez-le à nouveau.</target>
+        <target>%name% ne connaît pas la version de format de cet export. Mettez %name% à jour, puis importez-le à nouveau.</target>
       </trans-unit>
       <trans-unit id="data.rejected.invalid">
         <source>data.rejected.invalid</source>
@@ -104,7 +104,7 @@
       </trans-unit>
       <trans-unit id="import.limit.description">
         <source>import.limit.description</source>
-        <target>Ce Polaris suit déjà le véhicule qu’il autorise  : aucun autre ne peut être ajouté.</target>
+        <target>%name% suit déjà le véhicule qu’il autorise  : aucun autre ne peut être ajouté.</target>
       </trans-unit>
       <trans-unit id="page.add.title">
         <source>page.add.title</source>
