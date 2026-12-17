@@ -116,7 +116,7 @@
       </trans-unit>
       <trans-unit id="page.add.description">
         <source>page.add.description</source>
-        <target>Add a car with its VIN and a name. Polaris never asks Tesla about it: you enter its odometer readings yourself.</target>
+        <target>Add a car with its VIN and a name. Tesla is never asked about it: you enter its odometer readings yourself.</target>
       </trans-unit>
       <trans-unit id="form.add.vin.label">
         <source>form.add.vin.label</source>

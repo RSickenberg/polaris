@@ -116,7 +116,7 @@
       </trans-unit>
       <trans-unit id="page.add.description">
         <source>page.add.description</source>
-        <target>Ajoutez une voiture avec son VIN et un nom. Polaris n’interroge jamais Tesla à son sujet : vous saisissez vous-même ses relevés.</target>
+        <target>Ajoutez une voiture avec son VIN et un nom. Tesla n’est jamais interrogé à son sujet : vous saisissez vous-même ses relevés.</target>
       </trans-unit>
       <trans-unit id="form.add.vin.label">
         <source>form.add.vin.label</source>
