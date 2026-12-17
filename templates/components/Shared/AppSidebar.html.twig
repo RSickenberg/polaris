@@ -5,8 +5,8 @@
 <twig:Sidebar collapsible="offcanvas">
     <twig:Sidebar:Header>
         <div class="flex h-8 items-center gap-2 px-2 font-semibold">
-            <span class="flex size-6 items-center justify-center rounded-md bg-sidebar-primary text-xs text-sidebar-primary-foreground" aria-hidden="true">P</span>
-            <span>Polaris</span>
+            <span class="flex size-6 items-center justify-center rounded-md bg-sidebar-primary text-xs text-sidebar-primary-foreground" aria-hidden="true">{{ polaris_app_name|first|upper }}</span>
+            <span>{{ polaris_app_name }}</span>
             {# The build tells itself apart: a local build is red, a nightly image orange, a release the blue of the logo. #}
             {% if polaris_version == 'dev' %}
                 {% set versionKind = 'dev' %}

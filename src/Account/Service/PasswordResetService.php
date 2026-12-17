@@ -50,6 +50,10 @@ final readonly class PasswordResetService
         // The public address of the app: the link is built from it, never from the Host header of the request.
         #[Autowire('%env(DEFAULT_URI)%')]
         private string $publicUrl,
+
+        // The name the app shows: the subject names it.
+        #[Autowire('%polaris.app_name%')]
+        private string $appName,
     ) {
     }
 
@@ -86,7 +90,7 @@ final readonly class PasswordResetService
         $message = new TemplatedEmail()
             ->from(Address::create($this->from))
             ->to($user->getEmail())
-            ->subject($this->translator->trans('email.reset.subject', domain: 'account', locale: $user->getLocale()))
+            ->subject($this->translator->trans('email.reset.subject', ['%name%' => $this->appName], 'account', $user->getLocale()))
             ->htmlTemplate('account/email/reset_password.html.twig')
             ->textTemplate('account/email/reset_password.txt.twig')
             ->context(['url' => $url, 'locale' => $user->getLocale()]);

@@ -5,6 +5,8 @@ twig:
     globals:
         # The language switcher lists them.
         enabled_locales: '%kernel.enabled_locales%'
+        # The name the app shows; messages take it as %name%.
+        polaris_app_name: '%polaris.app_name%'
         # The pages that explain how secrets are handled link to the code.
         polaris_source_url: '%polaris.source_url%'
         # The version the image was built from (SENTRY_RELEASE), "dev" for a local build.

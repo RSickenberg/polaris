@@ -7,6 +7,7 @@ namespace Polaris\Tesla\Form;
 use Polaris\Tesla\Domain\FleetRegion;
 use Polaris\Tesla\Entity\TeslaApp;
 use Polaris\Tesla\Form\Model\TeslaAppSettingsFormData;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
@@ -23,6 +24,13 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 final class TeslaAppSettingsType extends AbstractType
 {
     private const string STORED_SECRET_PLACEHOLDER = '••••••••';
+
+    public function __construct(
+        // The name the app shows, for the texts below that name it.
+        #[Autowire('%polaris.app_name%')]
+        private readonly string $appName,
+    ) {
+    }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
@@ -50,6 +58,7 @@ final class TeslaAppSettingsType extends AbstractType
             ->add('regions', EnumType::class, [
                 'label' => 'form.regions.label',
                 'help' => 'form.regions.help',
+                'help_translation_parameters' => ['%name%' => $this->appName],
                 'class' => FleetRegion::class,
                 'multiple' => true,
                 'expanded' => true,
@@ -62,11 +71,13 @@ final class TeslaAppSettingsType extends AbstractType
             ->add('dailyWakeCap', IntegerType::class, [
                 'label' => 'form.wake_cap.label',
                 'help' => 'form.wake_cap.help',
+                'help_translation_parameters' => ['%name%' => $this->appName],
                 'attr' => ['min' => 0, 'max' => TeslaApp::MAX_DAILY_WAKE_CAP, 'inputmode' => 'numeric'],
             ])
             ->add('wakeOnLastCheck', CheckboxType::class, [
                 'label' => 'form.wake_on_last_check.label',
                 'help' => 'form.wake_on_last_check.help',
+                'help_translation_parameters' => ['%name%' => $this->appName],
                 'required' => false,
             ])
             ->add('keepVehicleData', CheckboxType::class, [

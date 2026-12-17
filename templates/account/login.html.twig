@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ 'page.login.title'|trans(domain='account') }} · Polaris{% endblock %}
+{% block title %}{{ 'page.login.title'|trans(domain='account') }} · {{ polaris_app_name }}{% endblock %}
 
 {# The bare layout: no sidebar and no vehicle links, as nobody is signed in. The head is the shared one. #}
 {% block body %}
