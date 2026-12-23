@@ -151,6 +151,13 @@
 
                 <div class="grid gap-4 lg:grid-cols-3">
                     <twig:Dashboard:PaceCard
+                        key="even"
+                        title="{{ 'even_pace.title'|trans(domain='dashboard') }}"
+                        basis="{{ 'even_pace.basis'|trans(domain='dashboard') }}"
+                        :budget="dashboard.evenPace"
+                        help="even_pace"
+                    />
+                    <twig:Dashboard:PaceCard
                         key="current"
                         title="{{ 'current_pace.title'|trans(domain='dashboard') }}"
                         basis="{{ 'current_pace.basis'|trans(domain='dashboard') }}"
@@ -164,13 +171,6 @@
                         :budget="assessment.budget"
                         fallback="{{ 'budget.none'|trans(domain='dashboard') }}"
                         help="budget"
-                    />
-                    <twig:Dashboard:PaceCard
-                        key="even"
-                        title="{{ 'even_pace.title'|trans(domain='dashboard') }}"
-                        basis="{{ 'even_pace.basis'|trans(domain='dashboard') }}"
-                        :budget="dashboard.evenPace"
-                        help="even_pace"
                     />
                 </div>
             {% endif %}
