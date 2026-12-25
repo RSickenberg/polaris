@@ -13,7 +13,7 @@ use Sentry\CheckInStatus;
 use Sentry\ClientInterface;
 use Sentry\MonitorConfig;
 use Sentry\Options;
-use Sentry\State\HubInterface;
+use Sentry\SentryBundle\Sentry;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Event\WorkerMessageFailedEvent;
 use Symfony\Component\Messenger\Event\WorkerMessageHandledEvent;
@@ -29,8 +29,8 @@ final class WorkerHeartbeatTest extends TestCase
 
     public function testATickThatRanIsReportedOkUnderAnInstanceSlug(): void
     {
-        $hub = $this->hub(self::DSN);
-        $hub->expects(self::once())
+        $sentry = $this->sentry(self::DSN);
+        $sentry->expects(self::once())
             ->method('captureCheckIn')
             ->with(
                 self::matchesRegularExpression('/^scheduler-[0-9a-f]{12}-dispatch-due-fetches$/'),
@@ -38,7 +38,7 @@ final class WorkerHeartbeatTest extends TestCase
                 self::isFloat(),
                 self::isInstanceOf(MonitorConfig::class),
             );
-        $heartbeat = new WorkerHeartbeat($hub, 'secret', 'custom');
+        $heartbeat = new WorkerHeartbeat($sentry, 'secret', 'custom');
         $envelope = $this->scheduled(new DispatchDueFetches());
 
         $heartbeat->onReceived(new WorkerMessageReceivedEvent($envelope, 'scheduler_default'));
@@ -47,14 +47,14 @@ final class WorkerHeartbeatTest extends TestCase
 
     public function testATickThatFailedIsReportedAsAnError(): void
     {
-        $hub = $this->hub(self::DSN);
-        $hub->expects(self::once())
+        $sentry = $this->sentry(self::DSN);
+        $sentry->expects(self::once())
             ->method('captureCheckIn')
             ->with(
                 self::matchesRegularExpression('/-dispatch-due-fetches$/'),
                 self::equalTo(CheckInStatus::error()),
             );
-        $heartbeat = new WorkerHeartbeat($hub, 'secret', 'custom');
+        $heartbeat = new WorkerHeartbeat($sentry, 'secret', 'custom');
         $envelope = $this->scheduled(new DispatchDueFetches());
 
         $heartbeat->onReceived(new WorkerMessageReceivedEvent($envelope, 'scheduler_default'));
@@ -65,15 +65,15 @@ final class WorkerHeartbeatTest extends TestCase
     {
         $slugs = [];
         foreach (['one', 'two', 'one'] as $secret) {
-            $hub = $this->hub(self::DSN);
-            $hub->expects(self::once())->method('captureCheckIn')->willReturnCallback(
+            $sentry = $this->sentry(self::DSN);
+            $sentry->expects(self::once())->method('captureCheckIn')->willReturnCallback(
                 static function (string $slug) use (&$slugs): null {
                     $slugs[] = $slug;
 
                     return null;
                 },
             );
-            $heartbeat = new WorkerHeartbeat($hub, $secret, 'custom');
+            $heartbeat = new WorkerHeartbeat($sentry, $secret, 'custom');
             $envelope = $this->scheduled(new DispatchDueFetches());
             $heartbeat->onReceived(new WorkerMessageReceivedEvent($envelope, 'scheduler_default'));
             $heartbeat->onHandled(new WorkerMessageHandledEvent($envelope, 'scheduler_default'));
@@ -86,9 +86,9 @@ final class WorkerHeartbeatTest extends TestCase
 
     public function testWithoutADsnNothingIsSent(): void
     {
-        $hub = $this->hub(null);
-        $hub->expects(self::never())->method('captureCheckIn');
-        $heartbeat = new WorkerHeartbeat($hub, 'secret', 'custom');
+        $sentry = $this->sentry(null);
+        $sentry->expects(self::never())->method('captureCheckIn');
+        $heartbeat = new WorkerHeartbeat($sentry, 'secret', 'custom');
         $envelope = $this->scheduled(new DispatchDueFetches());
 
         $heartbeat->onReceived(new WorkerMessageReceivedEvent($envelope, 'scheduler_default'));
@@ -97,9 +97,9 @@ final class WorkerHeartbeatTest extends TestCase
 
     public function testTheMaintainerProjectGetsNoHeartbeat(): void
     {
-        $hub = $this->hub(self::DSN);
-        $hub->expects(self::never())->method('captureCheckIn');
-        $heartbeat = new WorkerHeartbeat($hub, 'secret', 'maintainer');
+        $sentry = $this->sentry(self::DSN);
+        $sentry->expects(self::never())->method('captureCheckIn');
+        $heartbeat = new WorkerHeartbeat($sentry, 'secret', 'maintainer');
         $envelope = $this->scheduled(new DispatchDueFetches());
 
         $heartbeat->onReceived(new WorkerMessageReceivedEvent($envelope, 'scheduler_default'));
@@ -108,9 +108,9 @@ final class WorkerHeartbeatTest extends TestCase
 
     public function testTheOwnerMidnightTickGetsNoMonitorOfItsOwn(): void
     {
-        $hub = $this->hub(self::DSN);
-        $hub->expects(self::never())->method('captureCheckIn');
-        $heartbeat = new WorkerHeartbeat($hub, 'secret', 'custom');
+        $sentry = $this->sentry(self::DSN);
+        $sentry->expects(self::never())->method('captureCheckIn');
+        $heartbeat = new WorkerHeartbeat($sentry, 'secret', 'custom');
         $envelope = $this->scheduled(new DispatchOwnerMidnights());
 
         $heartbeat->onReceived(new WorkerMessageReceivedEvent($envelope, 'scheduler_default'));
@@ -119,9 +119,9 @@ final class WorkerHeartbeatTest extends TestCase
 
     public function testAMessageThatDoesNotComeFromTheSchedulerIsIgnored(): void
     {
-        $hub = $this->hub(self::DSN);
-        $hub->expects(self::never())->method('captureCheckIn');
-        $heartbeat = new WorkerHeartbeat($hub, 'secret', 'custom');
+        $sentry = $this->sentry(self::DSN);
+        $sentry->expects(self::never())->method('captureCheckIn');
+        $heartbeat = new WorkerHeartbeat($sentry, 'secret', 'custom');
         $envelope = new Envelope(new DispatchDueFetches());
 
         $heartbeat->onReceived(new WorkerMessageReceivedEvent($envelope, 'async'));
@@ -135,14 +135,14 @@ final class WorkerHeartbeatTest extends TestCase
         return new Envelope($message, [new ScheduledStamp($context)]);
     }
 
-    private function hub(?string $dsn): HubInterface&\PHPUnit\Framework\MockObject\MockObject
+    private function sentry(?string $dsn): Sentry&\PHPUnit\Framework\MockObject\MockObject
     {
         $client = $this->createStub(ClientInterface::class);
         $client->method('getOptions')->willReturn(new Options(['dsn' => $dsn]));
 
-        $hub = $this->createMock(HubInterface::class);
-        $hub->method('getClient')->willReturn($client);
+        $sentry = $this->createMock(Sentry::class);
+        $sentry->method('getClient')->willReturn($client);
 
-        return $hub;
+        return $sentry;
     }
 }

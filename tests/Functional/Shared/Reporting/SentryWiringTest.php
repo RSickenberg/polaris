@@ -13,10 +13,10 @@ use Sentry\Client;
 use Sentry\ClientBuilder;
 use Sentry\Event;
 use Sentry\Options;
+use Sentry\SentryBundle\Sentry;
 use Sentry\SentryBundle\Tracing\HttpClient\TraceableHttpClientForV6;
+use Sentry\SentrySdk;
 use Sentry\Serializer\RepresentationSerializer;
-use Sentry\State\Hub;
-use Sentry\State\HubInterface;
 use Sentry\Tracing\TransactionContext;
 use Sentry\Transport\Result;
 use Sentry\Transport\ResultStatus;
@@ -92,6 +92,9 @@ final class SentryWiringTest extends KernelTestCase
             restore_exception_handler();
         }
 
+        // The client is bound to a scope that outlives the kernel.
+        SentrySdk::init();
+
         foreach ($this->env as $name) {
             unset($_SERVER[$name], $_ENV[$name]);
             putenv($name);
@@ -103,7 +106,7 @@ final class SentryWiringTest extends KernelTestCase
     public function testWithoutAnInstanceOptInNothingIsSentAndNothingConnects(): void
     {
         $this->bootWith(['POLARIS_ERROR_REPORTING' => 'off', 'SENTRY_DSN' => self::DSN]);
-        $client = $this->hub()->getClient();
+        $client = $this->sentry()->getClient();
 
         self::assertInstanceOf(Client::class, $client);
         self::assertNull($client->getOptions()->getDsn());
@@ -120,14 +123,14 @@ final class SentryWiringTest extends KernelTestCase
     {
         $this->bootWith(['POLARIS_ERROR_REPORTING' => '', 'SENTRY_DSN' => self::DSN]);
 
-        self::assertNull($this->hub()->getClient()?->getOptions()->getDsn());
+        self::assertNull($this->sentry()->getClient()->getOptions()->getDsn());
     }
 
     public function testTheMaintainerOptionSendsNothingWhileTheShippedDsnIsEmpty(): void
     {
         $this->bootWith(['POLARIS_ERROR_REPORTING' => 'maintainer', 'SENTRY_DSN' => self::DSN]);
 
-        self::assertNull($this->hub()->getClient()?->getOptions()->getDsn());
+        self::assertNull($this->sentry()->getClient()->getOptions()->getDsn());
     }
 
     public function testTheMaintainerOptionUsesTheDsnTheImageWasBuiltWith(): void
@@ -142,7 +145,7 @@ final class SentryWiringTest extends KernelTestCase
 
         self::assertSame(
             'https://maintainer@o1.ingest.sentry.io/1',
-            (string) $this->hub()->getClient()?->getOptions()->getDsn(),
+            (string) $this->sentry()->getClient()->getOptions()->getDsn(),
         );
     }
 
@@ -151,9 +154,8 @@ final class SentryWiringTest extends KernelTestCase
         $this->bootWith(
             ['POLARIS_ERROR_REPORTING' => 'custom', 'SENTRY_DSN' => self::DSN, 'SENTRY_RELEASE' => '0.1.0']
         );
-        $options = $this->hub()->getClient()?->getOptions();
+        $options = $this->sentry()->getClient()->getOptions();
 
-        self::assertNotNull($options);
         self::assertSame(self::DSN, (string) $options->getDsn());
         self::assertSame('prod', $options->getEnvironment());
         self::assertSame('0.1.0', $options->getRelease());
@@ -164,22 +166,23 @@ final class SentryWiringTest extends KernelTestCase
         $this->bootWith(
             ['POLARIS_ERROR_REPORTING' => 'custom', 'SENTRY_DSN' => self::DSN, 'SENTRY_TRACES_SAMPLE_RATE' => '']
         );
-        $options = $this->hub()->getClient()?->getOptions();
+        $options = $this->sentry()->getClient()->getOptions();
 
-        self::assertNotNull($options);
         self::assertSame([], $options->getTracePropagationTargets());
         self::assertEqualsWithDelta(0.05, $options->getTracesSampleRate(), 0.0001);
         self::assertNull($options->getProfilesSampleRate());
-        self::assertTrue($options->getEnableLogs());
+        self::assertSame(1024, $options->getMaxValueLength());
+        self::assertSame([], $options->getTraceIgnoreStatusCodes());
         self::assertInstanceOf(EventFilter::class, $options->getBeforeSendCallback());
         self::assertInstanceOf(EventFilter::class, $options->getBeforeSendTransactionCallback());
         self::assertInstanceOf(LogFilter::class, $options->getBeforeSendLogCallback());
         self::assertInstanceOf(BreadcrumbFilter::class, $options->getBeforeBreadcrumbCallback());
 
         $collection = $options->getDataCollection();
-        self::assertNotNull($collection);
         self::assertFalse($collection->shouldCollectUserInfo());
         self::assertFalse($collection->shouldCollectDatabaseQueryData());
+        self::assertFalse($collection->shouldCollectQueues());
+        self::assertSame(['inputs' => false, 'outputs' => false], $collection->getGenAi());
         self::assertSame([], $collection->getHttpBodies());
         self::assertSame(0, $collection->getFrameContextLines());
         self::assertSame('off', $collection->getCookies()->getMode());
@@ -196,15 +199,14 @@ final class SentryWiringTest extends KernelTestCase
             ['POLARIS_ERROR_REPORTING' => 'custom', 'SENTRY_DSN' => self::DSN, 'SENTRY_TRACES_SAMPLE_RATE' => '0.5']
         );
 
-        self::assertEqualsWithDelta(0.5, $this->hub()->getClient()?->getOptions()->getTracesSampleRate(), 0.0001);
+        self::assertEqualsWithDelta(0.5, $this->sentry()->getClient()->getOptions()->getTracesSampleRate(), 0.0001);
     }
 
     public function testOneMessageNeverSeesTheContextOfThePreviousOne(): void
     {
         $this->bootWith(['POLARIS_ERROR_REPORTING' => 'custom', 'SENTRY_DSN' => self::DSN]);
 
-        self::assertTrue(ProdKernel::$messengerListenerArguments[3] ?? false, 'isolate_context_by_message');
-        self::assertTrue(ProdKernel::$messengerListenerArguments[2] ?? false, 'isolate_breadcrumbs_by_message');
+        self::assertTrue(ProdKernel::$messengerListenerArguments[2] ?? false, 'isolate_context_by_message');
     }
 
     public function testAnExceptionIsSentScrubbedWhenTheOwnerOptedIn(): void
@@ -213,9 +215,9 @@ final class SentryWiringTest extends KernelTestCase
             ['POLARIS_ERROR_REPORTING' => 'custom', 'SENTRY_DSN' => self::DSN, 'SENTRY_TRACES_SAMPLE_RATE' => '1']
         );
         $transport = new RecordingTransport();
-        $hub = $this->hubSendingTo($transport);
+        $sentry = $this->sentrySendingTo($transport);
 
-        $hub->captureException(
+        $sentry->captureException(
             new \RuntimeException('Fleet API refused ' . self::VIN . ' for jane.doe@example.test with Bearer abc.def')
         );
 
@@ -233,12 +235,12 @@ final class SentryWiringTest extends KernelTestCase
             ['POLARIS_ERROR_REPORTING' => 'custom', 'SENTRY_DSN' => self::DSN, 'SENTRY_TRACES_SAMPLE_RATE' => '1']
         );
         $transport = new RecordingTransport();
-        $hub = $this->hubSendingTo($transport);
+        $sentry = $this->sentrySendingTo($transport);
 
         $context = new TransactionContext('GET /vehicles/' . self::VIN);
         $context->setSampled(true);
-        $transaction = $hub->startTransaction($context);
-        $hub->setSpan($transaction);
+        $transaction = $sentry->startTransaction($context);
+        $sentry->setSpan($transaction);
         $spanContext = new \Sentry\Tracing\SpanContext();
         $spanContext->setOp('http.client');
         $spanContext->setDescription(
@@ -262,17 +264,18 @@ final class SentryWiringTest extends KernelTestCase
             ['POLARIS_ERROR_REPORTING' => 'custom', 'SENTRY_DSN' => self::DSN, 'SENTRY_TRACES_SAMPLE_RATE' => '1']
         );
 
-        $configured = $this->headersOfAnOutgoingRequest($this->hub());
+        $configured = $this->headersOfAnOutgoingRequest($this->sentry());
         self::assertStringNotContainsString('sentry-trace', $configured);
         self::assertStringNotContainsString('baggage', $configured);
 
         // The same request with the SDK default (every host) carries the headers: the check above can fail.
-        $everyHost = new Hub(
+        $sentry = $this->sentry();
+        $sentry->bindClient(
             ClientBuilder::create(
                 ['dsn' => self::DSN, 'traces_sample_rate' => 1.0, 'trace_propagation_targets' => null]
             )->setTransport(new RecordingTransport())->getClient()
         );
-        self::assertStringContainsString('sentry-trace', $this->headersOfAnOutgoingRequest($everyHost));
+        self::assertStringContainsString('sentry-trace', $this->headersOfAnOutgoingRequest($sentry));
     }
 
     /**
@@ -289,26 +292,27 @@ final class SentryWiringTest extends KernelTestCase
         self::bootKernel();
     }
 
-    private function hub(): HubInterface
+    private function sentry(): Sentry
     {
-        $hub = self::$kernel?->getContainer()->get(HubInterface::class);
-        \assert($hub instanceof HubInterface);
+        $sentry = self::$kernel?->getContainer()->get(Sentry::class);
+        \assert($sentry instanceof Sentry);
 
-        return $hub;
+        return $sentry;
     }
 
     /**
      * The real options, with a transport that records instead of connecting.
      */
-    private function hubSendingTo(TransportInterface $transport): HubInterface
+    private function sentrySendingTo(TransportInterface $transport): Sentry
     {
-        $options = $this->hub()->getClient()?->getOptions();
-        \assert($options instanceof Options);
+        $sentry = $this->sentry();
+        $options = $sentry->getClient()->getOptions();
+        $sentry->bindClient(new Client($options, $transport, null, null, new RepresentationSerializer($options)));
 
-        return new Hub(new Client($options, $transport, null, null, new RepresentationSerializer($options)));
+        return $sentry;
     }
 
-    private function headersOfAnOutgoingRequest(HubInterface $hub): string
+    private function headersOfAnOutgoingRequest(Sentry $sentry): string
     {
         $seen = '';
         $respond = static function (string $method, string $url, array $options) use (&$seen): MockResponse {
@@ -323,11 +327,11 @@ final class SentryWiringTest extends KernelTestCase
 
         $context = new TransactionContext('request');
         $context->setSampled(true);
-        $hub->setSpan($hub->startTransaction($context));
+        $sentry->setSpan($sentry->startTransaction($context));
 
         new TraceableHttpClientForV6(
             $inner,
-            $hub,
+            $sentry,
         )->request('GET', 'https://fleet-api.prd.eu.vn.cloud.tesla.com/api/1/vehicles')->getStatusCode();
 
         return $seen;

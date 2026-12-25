@@ -187,6 +187,28 @@ final class ScrubberTest extends TestCase
         self::assertSame(200, $clean->getSpans()[0]->getData()['http.response.status_code']);
     }
 
+    public function testALogSendsItsTemplateRatherThanTheValuesPutIntoIt(): void
+    {
+        // What the SDK builds from 'Parked at {latitude}.': the value is in the body, under no key.
+        $log = new Log(microtime(true), 'trace', LogLevel::warn(), 'Parked at 46.5197.');
+        $log->setAttribute('latitude', 46.5197);
+        $log->setAttribute('sentry.message.parameter.latitude', 46.5197);
+        $log->setAttribute('sentry.message.template', 'Parked at {latitude}.');
+
+        $clean = $this->scrubber->scrubLog($log, true);
+
+        self::assertSame('Parked at {latitude}.', $clean->getBody());
+        self::assertSame([], $clean->attributes()->all());
+    }
+
+    public function testThePasswordResetLinkIsRemovedFromAPath(): void
+    {
+        self::assertSame(
+            '/reset-password/[Filtered]?lang=fr',
+            $this->scrubber->scrubString('/reset-password/abc123def456?lang=fr'),
+        );
+    }
+
     public function testALogBodyAndAttributesAreScrubbed(): void
     {
         $log = new Log(microtime(true), 'trace', LogLevel::warn(), 'Refused for ' . self::VIN . ' Bearer abc123');

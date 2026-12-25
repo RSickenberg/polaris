@@ -6,13 +6,13 @@ namespace Polaris\Tests\Support;
 
 use Polaris\Kernel;
 use Sentry\SentryBundle\EventListener\MessengerListener;
-use Sentry\State\HubInterface;
+use Sentry\SentryBundle\Sentry;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 /**
- * The production kernel, as the Sentry bundle exists only there, with the Sentry hub public and the arguments of the
+ * The production kernel, as the Sentry bundle exists only there, with the Sentry service public and the arguments of the
  * Messenger listener recorded, so that the tests can read what the real configuration did.
  */
 final class ProdKernel extends Kernel
@@ -38,7 +38,7 @@ final class ProdKernel extends Kernel
         $container->addCompilerPass(new class implements CompilerPassInterface {
             public function process(ContainerBuilder $container): void
             {
-                $container->getDefinition(HubInterface::class)->setPublic(true);
+                $container->getDefinition(Sentry::class)->setPublic(true);
 
                 if ($container->hasDefinition(MessengerListener::class)) {
                     $listener = $container->getDefinition(MessengerListener::class);
