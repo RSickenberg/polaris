@@ -21,7 +21,7 @@
         "doctrine/orm": "^3.7.6",
         "dragonmantank/cron-expression": "^3.6",
         "nesbot/carbon": "^3.15",
-        "sentry/sentry-symfony": "^5.16",
+        "sentry/sentry-symfony": "^6.0",
         "symfony/asset": "8.1.*",
         "symfony/asset-mapper": "8.1.*",
         "symfony/clock": "8.1.*",
