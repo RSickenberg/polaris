@@ -57,9 +57,9 @@ when@prod:
     services:
         # Warnings and errors of Monolog, sent as Sentry logs (a no-op without a DSN). See config/packages/monolog.yaml.
         sentry.monolog.logs_handler:
-            class: Sentry\SentryBundle\Monolog\LogsHandler
+            class: Sentry\Monolog\LogsHandler
             arguments:
-                $level: warning
+                $logLevel: warning
 
 when@dev:
     parameters:

@@ -7,7 +7,7 @@ namespace Polaris\Shared\Reporting;
 use Sentry\CheckInStatus;
 use Sentry\MonitorConfig;
 use Sentry\MonitorSchedule;
-use Sentry\State\HubInterface;
+use Sentry\SentryBundle\Sentry;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\When;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
@@ -43,7 +43,7 @@ final class WorkerHeartbeat
     private array $startedAt = [];
 
     public function __construct(
-        private readonly HubInterface $hub,
+        private readonly Sentry $sentry,
         #[Autowire('%kernel.secret%')]
         private readonly string $secret,
         #[Autowire('%env(POLARIS_ERROR_REPORTING)%')]
@@ -82,7 +82,7 @@ final class WorkerHeartbeat
             return;
         }
 
-        $this->hub->captureCheckIn(
+        $this->sentry->captureCheckIn(
             slug: $this->slug($message),
             status: $status,
             duration: microtime(true) - $started,
@@ -108,7 +108,7 @@ final class WorkerHeartbeat
     private function isReporting(): bool
     {
         return ErrorReportingMode::Custom === ErrorReportingMode::fromSwitch($this->reportingSwitch)
-            && null !== $this->hub->getClient()?->getOptions()->getDsn();
+            && null !== $this->sentry->getClient()->getOptions()->getDsn();
     }
 
     private function slug(object $message): string

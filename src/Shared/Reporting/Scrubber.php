@@ -33,6 +33,8 @@ final readonly class Scrubber
         '/\bv1:[A-Za-z0-9+\/=]{16,}/',
         // Secrets in a query string or a form body.
         '/\b((?:access_token|refresh_token|client_secret|code|state|password|token)=)[^&\s"\']+/i',
+        // The link of a password reset, whose path the SDK uses to name an error.
+        '/(\/reset-password\/)[^\/?#\s"\']+/',
         // An email address.
         '/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/',
     ];
@@ -176,9 +178,18 @@ final readonly class Scrubber
 
     public function scrubLog(Log $log, bool $details): Log
     {
-        $log->setBody($this->scrubString($log->getBody()));
+        // The SDK writes the values of the context into the placeholders of a message, where no key names them any more:
+        // the template goes out instead, and the values stay in their attributes, which are filtered by name below.
+        $template = $log->attributes()->get('sentry.message.template')?->getValue();
+        $log->setBody($this->scrubString(\is_string($template) ? $template : $log->getBody()));
 
         foreach ($log->attributes()->all() as $name => $attribute) {
+            if (str_starts_with($name, 'sentry.message.')) {
+                $log->attributes()->forget($name);
+
+                continue;
+            }
+
             $clean = $this->scrub($attribute->getValue(), $details, $name);
             if (null === $clean) {
                 $log->attributes()->forget($name);
