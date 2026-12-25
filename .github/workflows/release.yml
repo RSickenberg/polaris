@@ -17,10 +17,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # The "Protect main" ruleset requires pull requests and github-actions[bot] cannot
-  # bypass it, so this job tags the tip of main without committing anything to it. The
-  # changelog goes into the GitHub release notes; CHANGELOG.md and package.json are not
-  # updated on main.
+  # release-it commits CHANGELOG.md and the version, tags that commit and pushes both to main.
+  # release-it commits CHANGELOG.md and the version, tags that commit and pushes both to main.
+  # main requires signed commits and passing checks, which github-actions[bot] cannot bypass,
+  # so the push uses RELEASE_TOKEN: a token of a repository admin, who can, with "Contents"
+  # read and write on this repository. The GitHub release is still created with GITHUB_TOKEN.
   release:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -33,6 +34,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          token: ${{ secrets.RELEASE_TOKEN }}
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -43,7 +45,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Release
-        run: npx release-it ${{ inputs.increment }} --ci --no-git.commit
+        run: npx release-it ${{ inputs.increment }} --ci
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Read the tag release-it created

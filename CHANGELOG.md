@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.8.0](https://github.com/RSickenberg/polaris/compare/v0.7.0...v0.8.0) (2026-12-25)
+
+### Features
+
+* **dashboard:** order the pace cards even, current, from now on ([b08489d](https://github.com/RSickenberg/polaris/commit/b08489dda439e2a7d6f19256608c605e1befa5fb))
+* **logo:** added same gauge icon as the web front ([5dca3d6](https://github.com/RSickenberg/polaris/commit/5dca3d6139dacf51902a06a6d2100a0ecc549631))
+* make the name the app shows configurable ([1ce1637](https://github.com/RSickenberg/polaris/commit/1ce163700c4acea49e47307b9e2a10a39c072585))
+* **vehicle:** add a vehicle by hand from the web interface ([c8c6fc9](https://github.com/RSickenberg/polaris/commit/c8c6fc959ac72aaea29448bf361ce976ece7f431))
+
+### Bug Fixes
+
+* **dashboard:** keep the Live badge on the today row all day ([93defd2](https://github.com/RSickenberg/polaris/commit/93defd2082506ce62c298d06283e1ce31f2f2236))
+* **deps:** adapt error reporting to sentry-symfony 6 ([6f0b1fd](https://github.com/RSickenberg/polaris/commit/6f0b1fdf99d4ecacd8e5317ba1afb88fea7ec651))
+* **request:** fixed issue with request stack on stateless approach ([2eafe6c](https://github.com/RSickenberg/polaris/commit/2eafe6cccf222d78f4b1dedc709f3d8d68252024))
+* **vehicle:** keep the app name out of the add page text ([f8c1a65](https://github.com/RSickenberg/polaris/commit/f8c1a658e4b8c85d04ede3520b5dc4f19f1dd2a9))
+* **vehicle:** type the form of the add page for PHPStan ([6ea122c](https://github.com/RSickenberg/polaris/commit/6ea122c9d250b2f56a43786d8ee97a0f1ff6757a))
+
 ## [0.7.0](https://github.com/RSickenberg/polaris/compare/v0.6.0...v0.7.0) (2026-11-22)
 
 ### Features
