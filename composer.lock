@@ -2350,16 +2350,16 @@
         },
         {
             "name": "symfony/asset",
-            "version": "v8.1.15",
+            "version": "v8.1.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/asset.git",
-                "reference": "fddef155e687ec4ce4e8a83bb3747343252b5f30"
+                "reference": "6c2aa60237decce9c22b8aa90b42c5e7be53dae0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/asset/zipball/fddef155e687ec4ce4e8a83bb3747343252b5f30",
-                "reference": "fddef155e687ec4ce4e8a83bb3747343252b5f30",
+                "url": "https://api.github.com/repos/symfony/asset/zipball/6c2aa60237decce9c22b8aa90b42c5e7be53dae0",
+                "reference": "6c2aa60237decce9c22b8aa90b42c5e7be53dae0",
                 "shasum": ""
             },
             "require": {
@@ -2396,7 +2396,7 @@
             "description": "Manages URL generation and versioning of web assets such as CSS stylesheets, JavaScript files and image files",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/asset/tree/v8.1.15"
+                "source": "https://github.com/symfony/asset/tree/v8.1.16"
             },
             "funding": [
                 {
@@ -2416,7 +2416,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-14T11:26:16+00:00"
+            "time": "2026-12-24T16:52:12+00:00"
         },
         {
             "name": "symfony/asset-mapper",
@@ -2680,16 +2680,16 @@
         },
         {
             "name": "symfony/clock",
-            "version": "v8.1.9",
+            "version": "v8.1.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/clock.git",
-                "reference": "945ea3b64d6da9c1c2c354fe5c07b27455df6442"
+                "reference": "788373401d0de54a988e31803b3d2b59d4133d8a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/clock/zipball/945ea3b64d6da9c1c2c354fe5c07b27455df6442",
-                "reference": "945ea3b64d6da9c1c2c354fe5c07b27455df6442",
+                "url": "https://api.github.com/repos/symfony/clock/zipball/788373401d0de54a988e31803b3d2b59d4133d8a",
+                "reference": "788373401d0de54a988e31803b3d2b59d4133d8a",
                 "shasum": ""
             },
             "require": {
@@ -2733,7 +2733,7 @@
                 "time"
             ],
             "support": {
-                "source": "https://github.com/symfony/clock/tree/v8.1.9"
+                "source": "https://github.com/symfony/clock/tree/v8.1.16"
             },
             "funding": [
                 {
@@ -2753,7 +2753,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-12T14:32:04+00:00"
+            "time": "2026-12-17T18:15:58+00:00"
         },
         {
             "name": "symfony/config",
@@ -6168,16 +6168,16 @@
         },
         {
             "name": "symfony/rate-limiter",
-            "version": "v8.1.14",
+            "version": "v8.1.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/rate-limiter.git",
-                "reference": "f8bcb7db46e42e7e46fd2f160e98824ea97ff796"
+                "reference": "914a37897aaaa5d74f1ea4ea870e8966416c666c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/rate-limiter/zipball/f8bcb7db46e42e7e46fd2f160e98824ea97ff796",
-                "reference": "f8bcb7db46e42e7e46fd2f160e98824ea97ff796",
+                "url": "https://api.github.com/repos/symfony/rate-limiter/zipball/914a37897aaaa5d74f1ea4ea870e8966416c666c",
+                "reference": "914a37897aaaa5d74f1ea4ea870e8966416c666c",
                 "shasum": ""
             },
             "require": {
@@ -6218,7 +6218,7 @@
                 "rate-limiter"
             ],
             "support": {
-                "source": "https://github.com/symfony/rate-limiter/tree/v8.1.14"
+                "source": "https://github.com/symfony/rate-limiter/tree/v8.1.16"
             },
             "funding": [
                 {
@@ -6238,7 +6238,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-10T11:03:41+00:00"
+            "time": "2026-12-27T23:14:27+00:00"
         },
         {
             "name": "symfony/redis-messenger",
@@ -7690,16 +7690,16 @@
         },
         {
             "name": "symfony/uid",
-            "version": "v8.1.14",
+            "version": "v8.1.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/uid.git",
-                "reference": "674a5fac4ba25a57b25b3caf76c18d9d1af9736f"
+                "reference": "c4a2973ccc804283c02d149cac96d1efbdcbf56c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/uid/zipball/674a5fac4ba25a57b25b3caf76c18d9d1af9736f",
-                "reference": "674a5fac4ba25a57b25b3caf76c18d9d1af9736f",
+                "url": "https://api.github.com/repos/symfony/uid/zipball/c4a2973ccc804283c02d149cac96d1efbdcbf56c",
+                "reference": "c4a2973ccc804283c02d149cac96d1efbdcbf56c",
                 "shasum": ""
             },
             "require": {
@@ -7744,7 +7744,7 @@
                 "uuid"
             ],
             "support": {
-                "source": "https://github.com/symfony/uid/tree/v8.1.14"
+                "source": "https://github.com/symfony/uid/tree/v8.1.16"
             },
             "funding": [
                 {
@@ -7764,7 +7764,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T08:25:00+00:00"
+            "time": "2026-12-26T17:26:28+00:00"
         },
         {
             "name": "symfony/ux-icons",
